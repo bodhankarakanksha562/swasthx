@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --foreground: 30 41 59;
+    --card: 255 255 255;
+    --emergency: 230 57 70;
+    --medical: 29 78 216;
+    --success: 16 185 129;
+    --warning: 245 158 11;
+    --muted: 100 116 139;
+    --border: 226 232 240;
+    --radius: 16px;
+  }
+
+  .dark {
+    --background: 15 23 42;
+    --foreground: 248 250 252;
+    --card: 30 41 59;
+    --muted: 148 163 184;
+    --border: 51 65 85;
+  }
+
+  body {
+    @apply bg-background text-slate-800 antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .dark body,
+  body.dark {
+    @apply bg-slate-900 text-slate-50;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white/20 dark:border-slate-700/50;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-elevated;
+  }
+
+  .btn-touch {
+    @apply min-h-[48px] min-w-[48px];
+  }
+
+  .btn-emergency {
+    @apply min-h-[56px] min-w-[56px] rounded-2xl font-semibold transition-all duration-200;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-slate-200 dark:bg-slate-700 rounded-xl;
+  }
+
+  .gradient-auth {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 40%, #e63946 100%);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  }
+
+  .gradient-emergency {
+    background: linear-gradient(135deg, #e63946 0%, #dc2626 100%);
+  }
+
+  .card-emergency {
+    @apply bg-white dark:bg-slate-800 rounded-2xl shadow-card border border-slate-200 dark:border-slate-700;
+  }
+
+  .status-pulse {
+    @apply relative inline-flex;
+  }
+
+  .status-pulse::before {
+    content: '';
+    @apply absolute -inset-1 rounded-full animate-ping opacity-75;
+  }
+
+  .status-pulse.emergency::before {
+    @apply bg-emergency-500;
+  }
+
+  .status-pulse.success::before {
+    @apply bg-success-500;
+  }
+
+  .status-pulse.warning::before {
+    @apply bg-warning-500;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus:ring-4 focus:ring-emergency-500/20 focus:border-emergency-500;
+  }
+
+  .voice-indicator {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-full bg-emergency-50 dark:bg-emergency-900/20 text-emergency-600 dark:text-emergency-400 text-sm font-medium;
+  }
+
+  .emergency-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.leaflet-container {
+  @apply rounded-2xl z-0;
+  font-family: inherit;
+}
